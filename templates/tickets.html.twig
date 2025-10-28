@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tickets{% endblock %}
+
+{% block content %}
+    <section class="max-w-[1100px] mx-auto">
+        <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-semibold">Tickets</h2>
+            <div class="flex items-center gap-2">
+                <input type="text" id="ticket-search" placeholder="Search tickets..." class="px-3 py-2 rounded border" />
+                <button id="new-ticket-btn" class="px-4 py-2 rounded bg-indigo-600 text-white">New Ticket</button>
+            </div>
+        </div>
+
+        <div class="mt-4 grid md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+                {% if tickets is empty %}
+                    <div class="p-6 bg-white rounded shadow text-gray-500">No tickets found.</div>
+                {% else %}
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        {% for ticket in tickets %}
+                            {% include './_ticket_card.html.twig' with { ticket: ticket } %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <aside class="bg-white p-4 rounded shadow">
+                {# Ticket form will be rendered here via JavaScript or conditional Twig #}
+                <div id="ticket-form-container">
+                    <div class="text-sm text-gray-500">
+                        <p>Click "New Ticket" to create a ticket, or select Edit on an item.</p>
+                        <ul class="mt-2 text-xs">
+                            <li>Required: title, status (open, in_progress, closed)</li>
+                            <li>Priority and description optional.</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+<form action="/tickets" method="POST" class="space-y-3">
+    <input type="hidden" name="_method" value="{{ ticket.id ? 'PUT' : 'POST' }}" />
+    <input type="hidden" name="id" value="{{ ticket.id ?? '' }}" />
+    <div>
+        <label for="title" class="block text-sm font-medium">Title *</label>
+        <input type="text" id="title" name="title" value="{{ ticket.title ?? '' }}" class="mt-1 block w-full rounded border px-3 py-2 focus:outline-none focus:ring" required />
+        {% if errors.title %}<p class="text-xs text-red-600 mt-1">{{ errors.title }}</p>{% endif %}
+    </div>
+
+    <div>
+        <label for="status" class="block text-sm font-medium">Status *</label>
+        <select id="status" name="status" class="mt-1 block w-full rounded border px-3 py-2">
+            {% set status_values = ['open', 'in_progress', 'closed'] %}
+            {% for s in status_values %}
+                <option value="{{ s }}" {% if ticket.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        {% if errors.status %}<p class="text-xs text-red-600 mt-1">{{ errors.status }}</p>{% endif %}
+    </div>
+
+    <div>
+        <label for="priority" class="block text-sm font-medium">Priority</label>
+        <select id="priority" name="priority" class="mt-1 block w-full rounded border px-3 py-2">
+            {% set priority_values = ['low', 'medium', 'high'] %}
+            {% for p in priority_values %}
+                <option value="{{ p }}" {% if ticket.priority == p %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label for="description" class="block text-sm font-medium">Description</label>
+        <textarea id="description" name="description" rows="4" class="mt-1 block w-full rounded border px-3 py-2">{{ ticket.description ?? '' }}</textarea>
+        {% if errors.description %}<p class="text-xs text-red-600 mt-1">{{ errors.description }}</p>{% endif %}
+    </div>
+
+    <div class="flex gap-2">
+        <button type="submit" class="px-4 py-2 rounded bg-indigo-600 text-white">Save</button>
+        <button type="button" class="cancel-form-btn px-4 py-2 rounded bg-gray-100">Cancel</button>
+    </div>
+</form>

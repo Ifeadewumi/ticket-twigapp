@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <section class="max-w-[1100px] mx-auto">
+        <h2 class="text-2xl font-semibold mb-4">Dashboard</h2>
+
+        <div class="grid sm:grid-cols-4 gap-4">
+            <div class="p-4 bg-white rounded shadow">
+                <div class="text-sm text-gray-500">Total Tickets</div>
+                <div class="text-2xl font-bold">{{ stats.total }}</div>
+            </div>
+            <div class="p-4 bg-white rounded shadow">
+                <div class="text-sm text-gray-500">Open</div>
+                <div class="text-2xl font-bold text-green-600">{{ stats.open }}</div>
+            </div>
+            <div class="p-4 bg-white rounded shadow">
+                <div class="text-sm text-gray-500">In Progress</div>
+                <div class="text-2xl font-bold text-amber-600">{{ stats.inProgress }}</div>
+            </div>
+            <div class="p-4 bg-white rounded shadow">
+                <div class="text-sm text-gray-500">Closed</div>
+                <div class="text-2xl font-bold text-gray-600">{{ stats.closed }}</div>
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <p class="text-sm text-gray-500">Use the Tickets screen to manage ticket items.</p>
+        </div>
+    </section>
+{% endblock %}
