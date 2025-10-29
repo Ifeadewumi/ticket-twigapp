@@ -1,0 +1,74 @@
+{% extends "base.twig" %}
+
+{% block title %}{{title}}{% endblock %}
+
+{% block content %}
+    <div class="py-10">
+        <header>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-3xl font-bold leading-tight text-gray-900">Dashboard</h1>
+            </div>
+        </header>
+        <main>
+            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+                <!-- Replace with your content -->
+                <div class="px-4 py-8 sm:px-0">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div class="bg-white overflow-hidden shadow rounded-lg">
+                            <div class="px-4 py-5 sm:p-6">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Total Tickets</dt>
+                                    <dd class="mt-1 text-3xl font-semibold text-gray-900">1,234</dd>
+                                </dl>
+                            </div>
+                        </div>
+                        <div class="bg-white overflow-hidden shadow rounded-lg">
+                            <div class="px-4 py-5 sm:p-6">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Open Tickets</dt>
+                                    <dd class="mt-1 text-3xl font-semibold text-gray-900">456</dd>
+                                </dl>
+                            </div>
+                        </div>
+                        <div class="bg-white overflow-hidden shadow rounded-lg">
+                            <div class="px-4 py-5 sm:p-6">
+                                <dl>
+                                    <dt class="text-sm font-medium text-gray-500 truncate">Resolved Tickets</dt>
+                                    <dd class="mt-1 text-3xl font-semibold text-gray-900">778</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between items-center">
+                        <a href="/tickets" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            Go to Ticket Management
+                        </a>
+                        <button type="button" id="logout-button" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+                <!-- /End replace -->
+            </div>
+        </main>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% if login_success %}
+                localStorage.setItem('ticketapp_session', 'some_token_from_server'); // Replace with actual token if available
+            {% endif %}
+
+            const logoutButton = document.getElementById('logout-button');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', function() {
+                    localStorage.removeItem('ticketapp_session');
+                    window.location.href = '/auth/logout';
+                });
+            }
+        });
+    </script>
+{% endblock %}
