@@ -6,10 +6,10 @@
     <title>{% block title %}Ticket App{% endblock %}</title>
     <link rel="stylesheet" href="/src/styles/out.tailwind.css">
 </head>
-<body class="font-sans antialiased bg-gray-100 text-gray-900">
-    <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+<body class="font-sans antialiased bg-gray-900 text-white dark:bg-gray-900 dark:text-white">
+    <div class="min-h-screen">
         {% include 'navbar.twig' %}
-        <main>
+        <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
             {% block content %}{% endblock %}
         </main>
         {% include 'footer.twig' %}

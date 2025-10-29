@@ -1,9 +1,24 @@
-<nav class="py-4">
-    <div class="flex justify-between items-center">
-        <a href="/" class="text-2xl font-bold">TicketApp</a>
-        <div>
-            <a href="/auth/login" class="mr-4">Login</a>
-            <a href="/auth/signup">Sign Up</a>
+<nav class="bg-gray-800 dark:bg-gray-900 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center">
+                <a href="/" class="flex-shrink-0 text-white text-2xl font-bold tracking-wide">
+                    TicketApp
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-4 flex items-center md:ml-6">
+                    {% if logged_in %}
+                        <a href="/dashboard" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                        <a href="/tickets" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium ml-4">Tickets</a>
+                        <a href="/auth/logout" class="ml-4 rounded-lg bg-red-600 px-3 py-2 text-center text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-300 dark:bg-red-700 dark:hover:bg-red-800 dark:focus:ring-red-900">Logout</a>
+                    {% else %}
+                        <a href="/auth/login" class="rounded-lg bg-blue-600 px-3 py-2 text-center text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-blue-700 dark:hover:bg-blue-800 dark:focus:ring-blue-900">Login</a>
+                        <a href="/auth/signup" class="ml-4 rounded-lg bg-green-600 px-3 py-2 text-center text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-green-700 dark:hover:bg-green-800 dark:focus:ring-green-900">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+            {# Mobile menu button - not implemented for brevity #}
         </div>
     </div>
 </nav>

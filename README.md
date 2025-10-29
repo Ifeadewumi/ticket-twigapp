@@ -1,285 +1,86 @@
-# Twig Starter Template 🚀
+# TicketApp - Twig Implementation
 
-A modern PHP starter template with [Twig](https://twig.symfony.com/) templating engine and [Tailwind CSS v4](https://tailwindcss.com/) integration. Perfect for building fast, maintainable PHP applications with beautiful UI.
+This is the Twig implementation of the Ticket Management Web Application, part of the HNGi13 Frontend Stage 2 task. This version demonstrates the core features and design consistency required across multiple frontend frameworks.
 
-**With love from [uCodes](https://github.com/python-fuse)** 💙
+## Core Features Delivered
 
----
+*   **Landing Page:** Welcoming page with app name, description, Call-to-Action buttons, wavy background, decorative circles, and box-shaped sections.
+*   **Authentication:** Secure Login and Signup pages with form validation, inline error messages, and toast notifications.
+*   **Dashboard:** Displays summary statistics for tickets, navigation to Ticket Management, and a Logout button.
+*   **Ticket Management (CRUD):** Full functionality to Create, Read, Update, and Delete tickets, with validation and feedback.
 
-## 📋 Prerequisites
+## Technologies Used
 
-Before you begin, ensure you have the following installed:
+*   **Backend/Templating:** PHP 8.x, Twig (templating engine)
+*   **Dependency Management:** Composer (for PHP), npm (for Tailwind CSS build)
+*   **Styling:** Tailwind CSS (v4.x) with PostCSS
+*   **Session Management:** PHP Sessions (`$_SESSION`)
+*   **Client-side Storage Simulation:** JavaScript `localStorage`
 
-### 1. **PHP** (>= 7.4)
+## Setup and Execution Steps
 
-- **Check if installed:** `php --version`
-- **Install:**
-  - **Ubuntu/Debian:** `sudo apt update && sudo apt install php php-cli php-mbstring`
-  - **macOS:** `brew install php`
-  - **Windows:** [Download PHP](https://windows.php.net/download/)
+To get this Twig application up and running locally, follow these steps:
 
-### 2. **Composer** (PHP Dependency Manager)
+1.  **Navigate to the project directory:**
+    ```bash
+    cd C:/Users/ifead/Desktop/HNGi13/frontend/stage2/ticketing/ticket-twig
+    ```
 
-- **Check if installed:** `composer --version`
-- **Install:** [getcomposer.org](https://getcomposer.org/download/)
-  ```bash
-  # Quick install (Linux/macOS):
-  curl -sS https://getcomposer.org/installer | php
-  sudo mv composer.phar /usr/local/bin/composer
-  ```
+2.  **Install PHP Dependencies (Composer):**
+    If you don't have Composer installed, please refer to the [Composer documentation](https://getcomposer.org/doc/00-intro.md) for installation instructions.
+    ```bash
+    composer install
+    ```
 
-### 3. **Node.js & npm** (for Tailwind CSS)
+3.  **Install Node.js Dependencies (npm):**
+    This is required for building Tailwind CSS.
+    ```bash
+    npm install
+    ```
 
-- **Check if installed:** `node --version && npm --version`
-- **Install:** [nodejs.org](https://nodejs.org/) (LTS version recommended)
-  - **Ubuntu/Debian:** `sudo apt install nodejs npm`
-  - **macOS:** `brew install node`
+4.  **Build Tailwind CSS:**
+    Generate the `out.tailwind.css` file. This command should be run once or whenever you modify `tailwind.config.js` or `src/styles/tailwind.css`.
+    ```bash
+    npm run build:css
+    ```
+    For continuous development, you can use:
+    ```bash
+    npm run watch:css
+    ```
 
----
+5.  **Start the PHP Development Server:**
+    You can use PHP's built-in web server. Ensure you run it from the project root.
+    ```bash
+    php -S localhost:8000 -t src
+    ```
 
-## 🚀 Quick Start
+6.  **Access the Application:**
+    Open your web browser and navigate to `http://localhost:8000`.
 
-### 1. Clone & Install Dependencies
+## Instructions for Switching Between Implementations
 
-```bash
-# Clone the repository (or download ZIP)
-git clone <your-repo-url>
-cd twig-starter-template
+This `README.md` is specific to the Twig implementation. To switch to the React or Vue.js versions, navigate to their respective directories (`ticket-react/ticket-reactapp` or `ticket-vue/ticket-vue-app`) and follow their `README.md` instructions.
 
-# Install PHP dependencies
-composer install
+## UI Components and State Structure (Twig)
 
-# Install Node.js dependencies
-npm install
-```
+*   **UI Components:** The application is structured using Twig templates (`.twig` files) which extend a `base.twig` layout. Common elements like `navbar.twig` and `footer.twig` are included.
+*   **State Management:** Application state (user session, tickets data) is primarily managed server-side using PHP's `$_SESSION`. Client-side state for authentication simulation uses `localStorage`.
+*   **Flash Messages:** A global flash message system (PHP `$_SESSION` and JavaScript in `base.twig`) is used for displaying success and error notifications via toasts.
+*   **Form Validation:** Inline error messages are displayed for client-side form validation (e.g., username/password length), while server-side validation errors are shown via toasts.
 
-### 2. Build Tailwind CSS
+## Notes on Accessibility and Known Issues
 
-```bash
-# One-time build
-npm run build:css
+*   **Accessibility:** Efforts have been made to use semantic HTML5 elements, `alt` attributes for images, and basic keyboard navigation. Further auditing with accessibility tools is recommended for full compliance.
+*   **Known Issues:**
+    *   **Data Persistence:** Ticket data and user sessions are stored in PHP `$_SESSION` and client-side `localStorage`, meaning data will be lost upon server restart or clearing browser data. This is a simulation as per task requirements.
+    *   **Real-time Validation:** Client-side real-time form validation (e.g., as-you-type) is not fully implemented; validation occurs on form submission.
+    *   **Toast Notifications:** Currently uses `alert()` for some messages (e.g., signup success) and a custom toast for others. The custom toast is basic and could be enhanced with more features (e.g., different icons for error/success, more animation).
 
-# Or watch for changes (recommended during development)
-npm run watch:css
-```
+## Example Test User Credentials
 
-### 3. Start the PHP Development Server
+To log in and test the application:
 
-```bash
-# Start server from the src directory
-php -S localhost:8000 -t src
-```
+*   **Username:** `testuser`
+*   **Password:** `password123`
 
-### 4. Open in Browser
-
-Visit [http://localhost:8000](http://localhost:8000) 🎉
-
----
-
-## 📁 Project Structure
-
-```
-twig-starter-template/
-├── src/
-│   ├── index.php              # Main router & entry point
-│   ├── templates/             # Twig template files
-│   │   ├── base.twig         # Base layout (extend this)
-│   │   ├── landing.twig      # Landing page example
-│   │   ├── dashboard.twig    # Dashboard example
-│   │   └── 404.twig          # 404 error page
-│   └── styles/
-│       ├── tailwind.css      # Tailwind input file
-│       └── output.css        # Generated CSS (don't edit)
-├── cache/twig/               # Twig template cache
-├── vendor/                   # Composer dependencies
-├── composer.json             # PHP dependencies
-├── package.json              # Node.js dependencies
-├── postcss.config.js         # PostCSS configuration
-└── README.md                 # You are here!
-```
-
----
-
-## 🎨 Twig Basics
-
-### What is Twig?
-
-Twig is a modern, flexible, and secure templating engine for PHP. It separates your HTML from PHP logic, making your code cleaner and more maintainable.
-
-**Learn more:** [Twig Documentation](https://twig.symfony.com/doc/3.x/)
-
-### Template Inheritance
-
-**Base Template** (`base.twig`):
-
-```twig
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{% block title %}Default Title{% endblock %}</title>
-</head>
-<body>
-    {% block content %}
-        <!-- Content goes here -->
-    {% endblock %}
-</body>
-</html>
-```
-
-**Child Template** (`landing.twig`):
-
-```twig
-{% extends "base.twig" %}
-
-{% block title %}Landing Page{% endblock %}
-
-{% block content %}
-    <h1>Welcome!</h1>
-{% endblock %}
-```
-
-### Common Twig Syntax
-
-```twig
-{# This is a comment #}
-
-{# Variables #}
-{{ variable }}
-{{ user.name }}
-
-{# Control Structures #}
-{% if user.isLoggedIn %}
-    Welcome back!
-{% else %}
-    Please log in.
-{% endif %}
-
-{# Loops #}
-{% for item in items %}
-    <li>{{ item.name }}</li>
-{% endfor %}
-
-{# Filters #}
-{{ name|upper }}
-{{ price|number_format(2) }}
-{{ content|striptags }}
-
-{# Include another template #}
-{% include 'header.twig' %}
-```
-
----
-
-## 🛣️ Adding Routes
-
-Edit `src/index.php` to add new routes:
-
-```php
-switch($path){
-    case '/':
-    case '/home':
-        echo $twig->render('landing.twig', [
-            'title' => "Landing Page",
-            'user' => ['name' => 'John']
-        ]);
-        break;
-
-    case '/about':
-        echo $twig->render('about.twig', [
-            'title' => "About Us"
-        ]);
-        break;
-
-    default:
-        echo $twig->render('404.twig', [
-            'title' => "404 Not Found"
-        ]);
-}
-```
-
----
-
-## 🎨 Using Tailwind CSS
-
-### Adding Classes
-
-Just use Tailwind classes in your `.twig` files:
-
-```twig
-<div class="bg-blue-500 text-white p-8 rounded-lg shadow-xl">
-    <h1 class="text-4xl font-bold mb-4">Hello World</h1>
-    <p class="text-lg">Tailwind CSS is awesome!</p>
-</div>
-```
-
-### Auto-rebuild on Changes
-
-Run this during development:
-
-```bash
-npm run watch:css
-```
-
-Now whenever you add/remove Tailwind classes in your `.twig` files, the CSS rebuilds automatically!
-
-**Learn more:** [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-
----
-
-## 🔧 Configuration
-
-### Twig Configuration
-
-Edit `src/index.php`:
-
-```php
-$twig = new \Twig\Environment($loader, [
-    'cache' => __DIR__ . '/../cache/twig',  // Template cache
-    'auto_reload' => true,                   // Auto-refresh in dev
-    'debug' => true,                         // Enable debug mode
-]);
-```
-
-### Tailwind Configuration
-
-For advanced customization, create `tailwind.config.js`:
-
-```javascript
-export default {
-  content: ["./src/templates/**/*.twig", "./src/**/*.php"],
-  theme: {
-    extend: {
-      colors: {
-        brand: "#3b82f6",
-      },
-    },
-  },
-};
-```
-
----
-
-## 📚 Resources
-
-- **Twig Documentation:** [twig.symfony.com/doc](https://twig.symfony.com/doc/3.x/)
-- **Tailwind CSS:** [tailwindcss.com/docs](https://tailwindcss.com/docs)
-- **PHP Manual:** [php.net/manual](https://www.php.net/manual/en/)
-- **Composer:** [getcomposer.org](https://getcomposer.org/)
-
----
-
-## 🤝 Contributing
-
-Feel free to fork this template and make it your own! Pull requests are welcome.
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-**Built with ❤️ by [uCodes](https://github.com/ucodes)**
-
-_Happy coding! 🚀_
+(You can also sign up for a new account using any username and a password of at least 4 characters.)
